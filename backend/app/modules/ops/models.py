@@ -37,7 +37,7 @@ ROLE_ADMIN = "admin"
 ROLE_PARTNER = "partner"
 ROLES = (ROLE_OPS, ROLE_FINANCE, ROLE_ADMIN, ROLE_PARTNER)
 # `partner` is deliberately outside: suppliers are external tenants and must
-# never authenticate against /admin/v1. See docs/supplier-role-plan.md.
+# never authenticate against /admin/v1. See docs/upstream/supplier-role-plan.md.
 STAFF_ROLES = (ROLE_OPS, ROLE_FINANCE, ROLE_ADMIN)
 CONTENT_WRITER_ROLES = (ROLE_OPS, ROLE_ADMIN)
 
@@ -183,7 +183,7 @@ class AdminApiKey(Base):
     The key never carries its own role: ``require_admin`` re-reads the bound
     ``admin_users`` row on every request, so disabling the account or changing
     its role takes effect immediately. ``scopes`` can only narrow that role,
-    never widen it (see docs/admin-api-key-remediation.md).
+    never widen it (see docs/upstream/admin-api-key-remediation.md).
 
     Only ``key_hash`` is stored; the plaintext exists solely in the response
     that created or rotated the key.

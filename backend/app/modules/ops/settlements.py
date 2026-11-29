@@ -1,6 +1,6 @@
 """Monthly supplier settlements.
 
-Rules (see docs/supplier-role-plan.md §6):
+Rules (see docs/upstream/supplier-role-plan.md §6):
 
 * only the **first paid order of each user ever** is attributed, and only when
   that order carries a ``source_drama_id`` belonging to the supplier;

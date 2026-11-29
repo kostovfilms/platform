@@ -1,3 +1,5 @@
+import 'brand.g.dart';
+
 /// Bunny Optimizer thumbnail helpers — the App twin of `h5/src/img.ts`.
 ///
 /// Covers live in the Bunny Storage zone behind the image pull zone. With
@@ -7,7 +9,7 @@
 /// Only the image pull zone understands these params, so every other host —
 /// Google avatars, marketing-site assets — is returned untouched. Signed URLs
 /// (subtitles) must never go through here.
-const imageCdnHost = 'minitv-dev-img.b-cdn.net';
+const imageCdnHost = brandImageCdnHost;
 
 /// Bunny Optimizer only returns WebP when the client advertises it — browsers
 /// do that for H5, Dart's `HttpClient` does not (it would get the JPEG variant,
@@ -37,13 +39,16 @@ class Img {
 
 /// Returns [url] with Bunny Optimizer width/quality params, or untouched when
 /// the URL is not on the image pull zone (or already carries a size).
-String imgUrl(String? url, int width, {int quality = 75}) {
+///
+/// [host] is the image pull zone; it defaults to the brand config value and is
+/// only passed explicitly by tests.
+String imgUrl(String? url, int width, {int quality = 75, String host = imageCdnHost}) {
   if (url == null || url.isEmpty) return '';
 
   final parsed = Uri.tryParse(url);
   if (parsed == null) return url;
   if (parsed.scheme != 'http' && parsed.scheme != 'https') return url;
-  if (parsed.host != imageCdnHost) return url;
+  if (host.isEmpty || parsed.host != host) return url;
 
   final query = parsed.queryParameters;
   if (query.containsKey('width') || query.containsKey('height')) return url;

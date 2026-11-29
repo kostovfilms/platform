@@ -5,6 +5,7 @@ import '../api.dart';
 import '../copy.dart';
 import '../img.dart';
 import '../ui.dart';
+import '../brand.g.dart';
 
 /// Home page driven by the 首页运营 configuration:
 /// - channel tabs from GET /v1/config (first locked tab = Discover)
@@ -274,7 +275,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                 decoration: BoxDecoration(color: red, borderRadius: BorderRadius.circular(4)),
-                                child: const Text('MiniTV 独播', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700)),
+                                child: const Text('$brandName 独播', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700)),
                               ),
                               if (((b['kicker'] as String?) ?? '').isNotEmpty) ...[
                                 const SizedBox(height: 8),

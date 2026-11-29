@@ -24,6 +24,7 @@ import {
 } from "@ant-design/icons";
 import { api, errorText } from "../api";
 import { DragRow, GRAY, Handle, LINE, RED, RED_SOFT, reorder, type DragVisual } from "./dragSort";
+import { brand } from "../brand";
 
 type FloorStyle = "poster3" | "rank" | "grid2";
 type FloorBadge = "rank" | "label";
@@ -1131,7 +1132,7 @@ function PhonePreview({
             >
               M
             </span>
-            <span style={{ fontSize: 13, fontWeight: 600, color: "#fff", flex: "0 0 auto" }}>MiniTV</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: "#fff", flex: "0 0 auto" }}>{brand.name}</span>
             <div
               style={{
                 flex: 1,
@@ -1281,7 +1282,7 @@ function PhonePreview({
                 >
                   M
                 </span>
-                <span style={{ color: "#fff", fontWeight: 600 }}>MiniTV</span>
+                <span style={{ color: "#fff", fontWeight: 600 }}>{brand.name}</span>
                 <span style={{ color: GRAY }}>独家</span>
               </div>
             ) : null}

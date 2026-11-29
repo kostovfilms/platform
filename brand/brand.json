@@ -1,0 +1,32 @@
+{
+  "slug": "platform",
+  "name": "Platform",
+  "legalName": "Platform",
+  "domain": "localhost",
+  "urls": {
+    "site": "http://localhost:5174",
+    "h5": "http://localhost:5175",
+    "admin": "http://localhost:5173",
+    "api": "http://localhost:18110"
+  },
+  "emails": {
+    "support": "support@example.com",
+    "privacy": "privacy@example.com"
+  },
+  "colors": {
+    "primary": "#E53B3E",
+    "primaryBright": "#FF5256",
+    "accent": "#F5B942",
+    "background": "#0C0A0B"
+  },
+  "app": {
+    "displayName": "Platform",
+    "iosBundleId": "app.platform.client",
+    "androidApplicationId": "app.platform.client",
+    "iosGoogleClientId": "",
+    "iosGoogleReversedClientId": ""
+  },
+  "media": {
+    "imageCdnHost": ""
+  }
+}

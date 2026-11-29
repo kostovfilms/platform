@@ -35,7 +35,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 IMPORTER = ROOT / "scripts" / "import_hotlist.py"
-API_DEFAULT = "https://api.minitv.us"
+API_DEFAULT = "https://api.example.com"
 UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
@@ -128,7 +128,7 @@ def main() -> None:
     parser.add_argument("--forward-port", type=int, default=18443)
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--api", default=os.environ.get("MINITV_API", API_DEFAULT))
+    parser.add_argument("--api", default=os.environ.get("PLATFORM_API", API_DEFAULT))
     args = parser.parse_args()
 
     key = os.environ["BUNNY_STREAM_API_KEY"]

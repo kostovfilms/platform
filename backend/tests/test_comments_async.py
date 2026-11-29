@@ -209,7 +209,7 @@ def test_sweeper_recovers_stale_running_rows(session, make, monkeypatch):
 
 def test_queue_is_skipped_without_a_key(session, make, monkeypatch):
     _, (episode, _) = _published(make)
-    author = make.user(email="nokey@example.com")
+    make.user(email="nokey@example.com")
     settings = moderation.get_settings(session)
     settings.enabled = True
     session.commit()

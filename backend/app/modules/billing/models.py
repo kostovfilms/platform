@@ -85,7 +85,7 @@ class Subscription(Base):
     # never wipes access that was bought outright.
     pass_end: Mapped[datetime.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     # Inherited by renewals for reporting; settlement still counts only the
-    # first paid order (see docs/supplier-role-plan.md §6).
+    # first paid order (see docs/upstream/supplier-role-plan.md §6).
     source_drama_id: Mapped[int | None] = mapped_column(
         ForeignKey("dramas.id"), nullable=True
     )

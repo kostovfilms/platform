@@ -1,14 +1,12 @@
-/** Android build served straight from the marketing-site bucket.
+/** Direct Android download offered on the marketing site.
  *
- * Uploaded with `python3 scripts/release.py r2 --dist <dir> --prefix download
- * --allow-no-index`, which lands the file at `https://minitv.us/download/...`.
- * The filename carries the version so a rebuilt APK is never served from a
- * warm CDN edge; bump all three fields together when a new build ships.
+ * Set VITE_ANDROID_APK_URL (plus version and size) at build time once a build
+ * is hosted; while the URL is empty the download button stays hidden.
  */
 export const ANDROID_APK = {
-  url: "https://minitv.us/download/minitv-1.0.0-arm64-v8a.apk",
-  version: "1.0.0",
-  size: "20 MB",
+  url: import.meta.env.VITE_ANDROID_APK_URL ?? "",
+  version: import.meta.env.VITE_ANDROID_APK_VERSION ?? "",
+  size: import.meta.env.VITE_ANDROID_APK_SIZE ?? "",
 };
 
 /** Minimum Android the current Flutter toolchain targets (minSdk 24). */

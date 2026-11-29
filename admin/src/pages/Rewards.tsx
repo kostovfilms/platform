@@ -47,6 +47,7 @@ import {
   UserAddOutlined,
 } from "@ant-design/icons";
 import { api, errorText } from "../api";
+import { brand } from "../brand";
 
 /**
  * 金币与任务配置：维护 7 天签到梯度、注册奖励、绑定邮箱、绑定 Facebook、每日广告奖励。
@@ -763,7 +764,7 @@ export default function Rewards() {
                     金币与任务奖励配置
                   </Typography.Title>
                   <Tag color="red" bordered={false} style={{ fontWeight: 600 }}>
-                    MiniTV 激励体系
+                    {brand.name} 激励体系
                   </Tag>
                 </Space>
                 <Typography.Text type="secondary" style={{ fontSize: 13 }}>

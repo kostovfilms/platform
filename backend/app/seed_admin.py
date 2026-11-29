@@ -3,7 +3,7 @@
 Usage:
     cd backend && ../.venv/bin/python -m app.seed_admin
 
-`scripts/deploy_server.sh` runs this on every deploy, so it must be safe to
+The `migrate` service in docker-compose.yml runs this on every start, so it must be safe to
 re-run: it only acts when `admin_users` is empty. That also means deleting or
 disabling an account can no longer be undone by the next deployment — the old
 behaviour recreated the default `admin/admin-1234` row forever.

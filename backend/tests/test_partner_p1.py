@@ -14,7 +14,6 @@ from sqlalchemy import select
 from app.main import app
 from app.modules.billing import service as billing
 from app.modules.billing.models import Order, Subscription
-from app.modules.content.models import Drama
 
 SECRET = "whsec_partner_p1"
 
@@ -29,7 +28,7 @@ def stripe_env(monkeypatch):
     monkeypatch.setenv("STRIPE_SECRET_KEY", "sk_test_unit")
     monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", SECRET)
     monkeypatch.setenv("STRIPE_PRICE_MONTHLY", "price_monthly")
-    monkeypatch.setenv("H5_PUBLIC_BASE_URL", "https://h5.minitv.us")
+    monkeypatch.setenv("H5_PUBLIC_BASE_URL", "https://h5.example.com")
 
 
 def sign(body: bytes) -> str:

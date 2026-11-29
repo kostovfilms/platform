@@ -41,6 +41,7 @@ import {
 import type { UploadSession, VideoMeta } from "./episodeUpload";
 import { batchQueue } from "./batchUpload";
 import { BatchUploadButton, BatchUploadModal, BatchUploadPill } from "./BatchUploadPanel";
+import { brand } from "../brand";
 
 type EpisodeRow = {
   id: number;
@@ -577,7 +578,7 @@ function EpisodeEditorModal({
   return (
     <ConfigProvider
       theme={{
-        token: { colorPrimary: "#E53B3E", borderRadius: 8 },
+        token: { colorPrimary: brand.colors.primary, borderRadius: 8 },
         components: {
           Input: {
             activeBorderColor: "#1f1f1f",

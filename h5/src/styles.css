@@ -1,7 +1,7 @@
 :root {
-  --bg: #0c0a0b;
-  --red: #e53b3e;
-  --gold: #f5b942;
+  --bg: var(--brand-background, #0c0a0b);
+  --red: var(--brand-primary, #e53b3e);
+  --gold: var(--brand-accent, #f5b942);
   --sheet: #171013;
   --card: #1b1216;
   --line: #3d2228;

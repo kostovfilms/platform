@@ -18,6 +18,7 @@ import { api, errorText } from "../api";
 import { useConfirm } from "../confirm";
 import { formatTime, useLoad } from "../hooks";
 import { ROLE_LABELS } from "../me";
+import { brand } from "../brand";
 
 type KeyState = "active" | "expiring" | "expired" | "revoked";
 
@@ -71,12 +72,12 @@ const TTL_OPTIONS = [
   { value: 0, label: "长期（不推荐）" },
 ];
 
-/** One source of truth for the copy-paste commands (see docs/cli-execution-plan.md §3.7). */
-const CLI_INSTALL = "curl -fsSL https://minitv.us/cli/install.sh | sh";
-const CLI_SET_KEY = "minitv config set-key";
-const CLI_DOCTOR = "minitv doctor";
+/** One source of truth for the copy-paste commands (see docs/upstream/cli-execution-plan.md §3.7). */
+const CLI_INSTALL = `curl -fsSL ${brand.urls.site}/cli/install.sh | sh`;
+const CLI_SET_KEY = "platform config set-key";
+const CLI_DOCTOR = "platform doctor";
 const cliOneLiner = (key: string) =>
-  `curl -fsSL https://minitv.us/cli/install.sh | MINITV_API_KEY='${key}' sh`;
+  `curl -fsSL ${brand.urls.site}/cli/install.sh | PLATFORM_API_KEY='${key}' sh`;
 
 const STATE_TAG: Record<KeyState, { color: string; label: string }> = {
   active: { color: "green", label: "有效" },
@@ -579,12 +580,12 @@ export default function ApiKeys() {
           {
             title: "① 安装 CLI",
             code: CLI_INSTALL,
-            hint: "装到 ~/.local/bin/minitv，需要 python3 ≥ 3.8；重复执行即升级。",
+            hint: "装到 ~/.local/bin/platform，需要 python3 ≥ 3.8；重复执行即升级。",
           },
           {
             title: "② 设置 API Key",
             code: CLI_SET_KEY,
-            hint: "隐藏输入、先校验再落盘；也可 echo \"$KEY\" | minitv config set-key --stdin。",
+            hint: "隐藏输入、先校验再落盘；也可 echo \"$KEY\" | platform config set-key --stdin。",
           },
           {
             title: "③ 自检",

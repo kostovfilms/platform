@@ -73,7 +73,6 @@ from app.modules.ops.config_models import (
     MarketingStat,
     ModerationSettings,
     StoreLink,
-    Testimonial,
 )
 from app.modules.social import moderation
 from app.modules.social.models import Comment, PushRecord
@@ -612,7 +611,7 @@ def reconcile_transcoding(db: Session, remote_by_guid: dict[str, dict]) -> dict[
     return {"advanced": advanced, "failed": failed, "pending": pending, "missing": missing, "seen": len(rows)}
 
 
-_reconcile_log = logging.getLogger("minitv.transcode")
+_reconcile_log = logging.getLogger("platform.transcode")
 _reconcile_started = False
 _RECONCILE_INTERVAL_SECONDS = 120
 _library_cache: tuple[float, dict[str, dict]] = (0.0, {})
@@ -2084,7 +2083,7 @@ def user_membership(
     db: Session = Depends(get_db),
     user: AdminUser = Depends(require_admin),
 ):
-    """会员详情：真实到期时间、来源、最近 6 条记录与上一次后台调整。"""
+    """Membership detail: effective expiry, source, the last 6 records and the most recent admin adjustment."""
     account = db.get(User, user_id)
     if account is None:
         raise HTTPException(status_code=404, detail="user not found")
@@ -2110,7 +2109,7 @@ def grant_user_membership(
     db: Session = Depends(get_db),
     actor: AdminUser = Depends(require_admin_role),
 ):
-    """后台开通 / 续期：只叠 `pass_end`，不建订单、不碰 Stripe 价格。"""
+    """Admin grant / extension: only extends `pass_end`; creates no order and touches no Stripe price."""
     if db.get(User, user_id) is None:
         raise HTTPException(status_code=404, detail="user not found")
     try:
@@ -2135,7 +2134,7 @@ def revoke_user_membership(
     db: Session = Depends(get_db),
     actor: AdminUser = Depends(require_admin_role),
 ):
-    """后台取消：Stripe 订阅先打远程，成功后本地两个时间窗一起收回。"""
+    """Admin cancellation: cancel the Stripe subscription remotely first, then close both local time windows."""
     if db.get(User, user_id) is None:
         raise HTTPException(status_code=404, detail="user not found")
     try:
@@ -2209,10 +2208,11 @@ def finance_orders(
     db: Session = Depends(get_db),
     user: AdminUser = Depends(require_admin),
 ):
-    """订单明细：下单用户 + 套餐快照 + 渠道流水，支持搜索 / 筛选 / 分页。
+    """Order list: buyer + plan snapshot + channel transaction, with search, filters and paging.
 
-    数据看板（/dashboard）复用本函数取最近订单，因此顶层保留 user_id /
-    amount_cents / status / created_at 这些旧字段，新增信息放在 user / plan 里。
+    The dashboard (/dashboard) reuses this function for recent orders, so the
+    legacy top-level fields (user_id, amount_cents, status, created_at) stay
+    and newer information lives under `user` / `plan`.
     """
     conditions = []
     needle = (q or "").strip()
@@ -2265,7 +2265,8 @@ def finance_orders(
     failed = counts.get("failed", {"orders": 0, "amount_cents": 0})
     total_orders = sum(item["orders"] for item in counts.values()) or 0
 
-    # 今日成交按后台统一业务日（洛杉矶时区）统计，与数据看板口径一致。
+    # "Today" follows the admin console's business day (Los Angeles time zone),
+    # the same definition the dashboard uses.
     from app.modules.account.service import LA, la_today
 
     day_start = datetime.combine(la_today(), datetime.min.time(), tzinfo=LA).astimezone(
@@ -2297,7 +2298,8 @@ def finance_orders(
             "paid_cents": paid["amount_cents"],
             "refunded_cents": refunded["amount_cents"],
             "pending_cents": created["amount_cents"],
-            # 口径：gross = 曾经收到的钱（含后来退掉的），net = 退款后真正留下的。
+            # Definitions: gross = money ever received (including later refunds),
+            # net = what remains after refunds.
             "gross_cents": paid["amount_cents"] + refunded["amount_cents"],
             "net_cents": paid["amount_cents"],
             "today_paid_cents": int(today_paid_cents),
@@ -2313,7 +2315,7 @@ def finance_order_detail(
     db: Session = Depends(get_db),
     user: AdminUser = Depends(require_admin),
 ):
-    """单笔订单详情：在列表字段之外补充该用户的累计消费与当前会员状态。"""
+    """Single order detail: list fields plus the buyer's lifetime spend and current membership state."""
     stmt = select(Order, User, PlanVersion, Plan)
     for target, onclause in ORDER_LEDGER_JOINS:
         stmt = stmt.outerjoin(target, onclause)

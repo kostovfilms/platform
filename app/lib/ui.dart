@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'brand.g.dart';
 import 'img.dart';
 
-const bg = Color(0xFF0C0A0B);
-const red = Color(0xFFE53B3E);
-const gold = Color(0xFFF5B942);
+const bg = Color(brandBackgroundColor);
+const red = Color(brandPrimaryColor);
+const gold = Color(brandAccentColor);
 const sheet = Color(0xFF171013);
 
 /// 12K / 3.4万 style counts, matching H5 `formatCount`.

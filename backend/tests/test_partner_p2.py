@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select
 
 from app.main import app
 from app.modules.content.models import Drama, Episode, Tag

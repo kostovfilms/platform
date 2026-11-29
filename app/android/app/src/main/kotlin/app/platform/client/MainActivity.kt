@@ -1,4 +1,4 @@
-package app.minitv.minitv
+package app.platform.client
 
 import io.flutter.embedding.android.FlutterActivity
 

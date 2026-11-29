@@ -6,7 +6,6 @@ import datetime as dt
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select
 
 from app.main import app
 from app.modules.account.service import USER_SESSION_PREFIX, get_redis, la_today

@@ -15,6 +15,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { api, errorText } from "../api";
 import { formatTime } from "../hooks";
 import { partnerStage, partnerStageColor } from "./partnerStage";
+import { brand } from "../brand";
 
 type Row = {
   id: number;
@@ -177,7 +178,7 @@ export default function PartnerDramas() {
           }}
         />
         <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-          只显示你名下的剧集；提交审核后由 MiniTV 运营安排上架。
+          只显示你名下的剧集；提交审核后由 {brand.name} 运营安排上架。
         </Typography.Text>
       </Space>
 

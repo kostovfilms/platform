@@ -13,6 +13,7 @@ import 'screens/rewards.dart';
 import 'screens/search.dart';
 import 'session.dart';
 import 'ui.dart';
+import 'brand.g.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,17 +23,17 @@ Future<void> main() async {
     // A broken plugin build must not keep the app on the splash screen; the
     // guest device id falls back to a value generated on first use.
   }
-  runApp(MiniTvApp(session: Session()));
+  runApp(PlatformApp(session: Session()));
 }
 
-class MiniTvApp extends StatefulWidget {
-  const MiniTvApp({super.key, this.session});
+class PlatformApp extends StatefulWidget {
+  const PlatformApp({super.key, this.session});
   final Session? session;
   @override
-  State<MiniTvApp> createState() => _MiniTvAppState();
+  State<PlatformApp> createState() => _PlatformAppState();
 }
 
-class _MiniTvAppState extends State<MiniTvApp> {
+class _PlatformAppState extends State<PlatformApp> {
   late final Session session = widget.session ?? Session();
   String language = 'en';
 
@@ -150,7 +151,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           : AppBar(
               backgroundColor: bg,
               foregroundColor: Colors.white,
-              title: Text(tab == 0 ? 'MiniTV' : copy.t(['nav.home', 'nav.foryou', 'nav.rewards', 'nav.me'][tab])),
+              title: Text(tab == 0 ? brandName : copy.t(['nav.home', 'nav.foryou', 'nav.rewards', 'nav.me'][tab])),
               actions: [
                 TextButton(
                   onPressed: () => widget.onLanguage(widget.language == 'zh' ? 'en' : 'zh'),

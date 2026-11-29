@@ -17,7 +17,6 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.db import get_db
-from app.modules.billing.models import Order
 from app.modules.common.models import AuditLog
 from app.modules.ops import settlements as settlement_service
 from app.modules.content import upload_service

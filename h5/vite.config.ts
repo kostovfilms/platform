@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { brandPlugin } from "../brand/vite-plugin";
 
 // Independent of the marketing site on :5174.
 // VITE_PROXY_TARGET lets a dev run read the production API through the proxy
@@ -7,7 +8,7 @@ import react from "@vitejs/plugin-react";
 const target = process.env.VITE_PROXY_TARGET ?? "http://127.0.0.1:18110";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), brandPlugin()],
   server: {
     port: 5175,
     proxy: {

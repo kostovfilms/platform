@@ -51,11 +51,11 @@ export function PlayPage({ dramaId, locale, onBack, onOpenRewards }: Props) {
   const [favorited, setFavorited] = useState(false);
   const [likeCount, setLikeCount] = useState(0);
   const [speed, setSpeed] = useState<number>(() => {
-    const saved = localStorage.getItem("minitv_speed");
+    const saved = localStorage.getItem("platform_speed");
     return saved ? parseFloat(saved) : 1.0;
   });
   const [quality, setQuality] = useState<string>(() => {
-    return localStorage.getItem("minitv_quality") || "Auto";
+    return localStorage.getItem("platform_quality") || "Auto";
   });
   const [availableQualities, setAvailableQualities] = useState<string[]>([
     "Auto",
@@ -68,12 +68,12 @@ export function PlayPage({ dramaId, locale, onBack, onOpenRewards }: Props) {
 
   const changeSpeed = (s: number) => {
     setSpeed(s);
-    localStorage.setItem("minitv_speed", String(s));
+    localStorage.setItem("platform_speed", String(s));
   };
 
   const changeQuality = (q: string) => {
     setQuality(q);
-    localStorage.setItem("minitv_quality", q);
+    localStorage.setItem("platform_quality", q);
   };
 
   const load = () => {

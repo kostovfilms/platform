@@ -10,7 +10,6 @@ import hashlib
 import hmac
 import os
 import time
-from datetime import datetime, timezone
 
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
