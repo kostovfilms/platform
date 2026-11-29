@@ -1,6 +1,6 @@
 """Admin endpoints for API key management.
 
-Six operations plus two readers, matching docs/admin-api-key-remediation.md §6.
+Six operations plus two readers, matching docs/upstream/admin-api-key-remediation.md §6.
 Everything except ``/auth/keys`` requires the ``admin`` role: issuing a
 long-lived credential is a super-admin action, and an ``ops`` account must not
 be able to mint one for itself.
@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.modules.ops import api_keys as service
-from app.modules.ops.models import STATUS_ACTIVE, AdminApiKey, AdminUser, ApiKeyEvent
+from app.modules.ops.models import AdminApiKey, AdminUser, ApiKeyEvent
 from app.modules.ops.router import require_admin, require_admin_role
 
 router = APIRouter(prefix="/admin/v1", tags=["admin-api-keys"])

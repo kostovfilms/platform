@@ -49,7 +49,7 @@ def _bearer_token(request: Request) -> str:
 
 
 SESSION_STORE_503_DETAIL = (
-    "会话存储不可用（Redis 未连接）。请先启动 minitv-redis："
+    "会话存储不可用（Redis 未连接）。请先启动 platform-redis："
     "在仓库根目录执行 docker compose up -d，然后重试。"
 )
 
@@ -899,7 +899,8 @@ def list_dramas(
         .offset((page - 1) * page_size)
         .limit(page_size)
     ).all()
-    # 全库按状态计数，不受分页 / 筛选影响，给列表页顶部的统计条用。
+    # Counts per status across the whole table, ignoring paging and filters;
+    # feeds the summary bar at the top of the list page.
     counts = {
         row.status: row.n
         for row in db.execute(

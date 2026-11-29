@@ -22,7 +22,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-API_DEFAULT = "https://api.minitv.us"
+API_DEFAULT = "https://api.example.com"
 UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
@@ -96,7 +96,7 @@ def publish_ready(token: str, base: str, min_id: int) -> list[str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--api", default=os.environ.get("MINITV_API", API_DEFAULT))
+    parser.add_argument("--api", default=os.environ.get("PLATFORM_API", API_DEFAULT))
     parser.add_argument("--min-id", type=int, default=116)
     parser.add_argument("--loop", type=int, default=0, help="seconds between passes; 0 runs once")
     args = parser.parse_args()

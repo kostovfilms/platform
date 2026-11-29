@@ -10,9 +10,9 @@
   --text-soft: #e4dcde;
   --muted: #a79ca1;
   --muted-dim: #7f7478;
-  --accent: #e53b3e;
-  --accent-bright: #ff5256;
-  --gold: #f6c453;
+  --accent: var(--brand-primary, #e53b3e);
+  --accent-bright: var(--brand-primary-bright, #ff5256);
+  --gold: var(--brand-accent, #f6c453);
   --radius-lg: 24px;
   --radius-md: 16px;
   --radius-sm: 12px;

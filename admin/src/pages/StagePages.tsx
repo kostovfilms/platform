@@ -3095,7 +3095,7 @@ export function PublishPanel({
   const [deleting, setDeleting] = useState(false);
   const { confirm, confirmModal } = useConfirm();
   const navigate = useNavigate();
-  // 删除剧集是高危操作，后端只放行 admin（docs/software-architecture.md 角色矩阵）。
+  // 删除剧集是高危操作，后端只放行 admin（docs/upstream/software-architecture.md 角色矩阵）。
   const isAdmin = useIsAdmin();
 
   const submitStatus = async (to_status: string, label: string) => {

@@ -9,6 +9,7 @@ import '../toast.dart';
 import '../ui.dart';
 import 'comments.dart';
 import 'episode_player.dart';
+import '../brand.g.dart';
 
 /// For You: one vertical page == one drama, opened on the episode that drama
 /// should be entered through.
@@ -215,8 +216,8 @@ class _FeedSlotState extends State<_FeedSlot> {
   }
 
   void _share() {
-    final title = drama['title'] as String? ?? 'MiniTV';
-    SharePlus.instance.share(ShareParams(text: '$title\nhttps://h5.minitv.us', subject: title));
+    final title = drama['title'] as String? ?? brandName;
+    SharePlus.instance.share(ShareParams(text: '$title\n$brandH5Url', subject: title));
   }
 
   @override

@@ -1,4 +1,5 @@
-/** Typed fetchers for the public MiniTV API. */
+import { brand } from "./brand";
+/** Typed fetchers for the public API. */
 
 export type Drama = { id: number; title: string; cover_url: string; play_count: number };
 
@@ -76,16 +77,12 @@ export type PlaybackAuth = {
 };
 
 /**
- * Production builds set VITE_API_BASE (see web/.env.production); local Vite dev
- * leaves it empty and uses the proxy.
- *
- * The marketing site is served straight from R2, so there is no reverse proxy:
- * a production build that somehow lacks the env var would request /v1/... on
- * minitv.us itself, get a 404 from the CDN and render "Could not load MiniTV".
- * Fall back to the public API host instead of shipping a dead page.
+ * API origin. Local Vite dev and the docker compose stack leave VITE_API_BASE
+ * empty and go through a same-origin proxy. A production build without the
+ * variable falls back to the API URL from the brand config.
  */
 export const API_BASE = (
-  import.meta.env.VITE_API_BASE ?? (import.meta.env.PROD ? "https://api.minitv.us" : "")
+  import.meta.env.VITE_API_BASE ?? (import.meta.env.PROD ? brand.urls.api : "")
 ).replace(/\/$/, "");
 
 function apiUrl(path: string): string {

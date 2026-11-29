@@ -2,9 +2,12 @@ import 'dart:io';
 
 import 'package:google_sign_in/google_sign_in.dart';
 
-/// iOS OAuth client created for the `app.minitv.minitv` bundle.
+import '../brand.g.dart';
+
+/// iOS OAuth client for the app's bundle id, from `brand/brand.json`
+/// (`app.iosGoogleClientId`). Empty means Google sign-in is not set up on iOS.
 ///
-/// The same value lives in `ios/Runner/Info.plist` as `GIDClientID`, and its
+/// The same value reaches `ios/Runner/Info.plist` as `GIDClientID`, and its
 /// reversed form is the URL scheme Google redirects back to — all three must
 /// stay in sync. Android has no client id of its own in the token: it asks
 /// Google for a token addressed to the web client via `serverClientId`
@@ -12,7 +15,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 /// trusts for H5.
 const googleIosClientId = String.fromEnvironment(
   'GOOGLE_IOS_CLIENT_ID',
-  defaultValue: '1035146369409-h2b4d6m0narutc86r93d1ne2pvt21sm7.apps.googleusercontent.com',
+  defaultValue: brandIosGoogleClientId,
 );
 
 /// Thin wrapper over `google_sign_in` 7.x, which uses `GoogleSignIn.instance`
@@ -22,7 +25,8 @@ class GoogleAuth {
   static bool _initialized = false;
 
   /// Google sign-in needs a Play-services / native SDK build.
-  static bool get supported => Platform.isIOS || Platform.isAndroid;
+  static bool get supported =>
+      Platform.isAndroid || (Platform.isIOS && googleIosClientId.isNotEmpty);
 
   /// Returns a Google ID token, or null when the user closed the sheet.
   ///

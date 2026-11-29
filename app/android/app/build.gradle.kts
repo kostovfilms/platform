@@ -1,3 +1,13 @@
+import groovy.json.JsonSlurper
+
+// Brand values come from brand/brand.json at the repository root; a BRAND_*
+// environment variable overrides the matching JSON value (see brand/README.md).
+@Suppress("UNCHECKED_CAST")
+val brandApp = (JsonSlurper().parse(rootProject.file("../../brand/brand.json")) as Map<String, Any>)["app"] as Map<String, String>
+
+fun brandValue(env: String, key: String): String =
+    System.getenv(env)?.takeIf { it.isNotEmpty() } ?: brandApp.getValue(key)
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -5,7 +15,8 @@ plugins {
 }
 
 android {
-    namespace = "app.minitv.minitv"
+    // Code namespace only; the published id is applicationId below.
+    namespace = "app.platform.client"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,8 +26,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "app.minitv.minitv"
+        applicationId = brandValue("BRAND_APP_ANDROID_APPLICATION_ID", "androidApplicationId")
+        manifestPlaceholders["appLabel"] = brandValue("BRAND_APP_DISPLAY_NAME", "displayName")
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

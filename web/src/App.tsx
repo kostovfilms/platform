@@ -7,6 +7,7 @@ import PreviewPage from "./preview";
 import { parseRoute, Route, scrollToRoute } from "./routes";
 import { PosterImage, formatPlays } from "./ui";
 import WatchPage from "./watch";
+import { brand } from "./brand";
 
 type FeatureIcon = "swipe" | "coins" | "diamond";
 
@@ -60,7 +61,7 @@ function FeatureGlyph({ name }: { name: FeatureIcon }) {
 
 const faqs = [
   {
-    q: "Is MiniTV free?",
+    q: `Is ${brand.name} free?`,
     a: "Yes. Many episodes are free to watch. Locked episodes unlock with coins or a membership.",
   },
   {
@@ -113,7 +114,7 @@ function HomePage() {
     setError("");
     fetchMarketing()
       .then(setData)
-      .catch(() => setError("Could not load MiniTV. Check the local API and retry."));
+      .catch(() => setError(`Could not load ${brand.name}. Check the local API and retry.`));
   };
 
   useEffect(() => {
@@ -148,7 +149,7 @@ function HomePage() {
             </h1>
             <p className="lede">
               Free episodes play right here on the web. Unlock the rest — and the whole
-              library — in the MiniTV app.
+              library — in the {brand.name} app.
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#preview">
@@ -181,7 +182,7 @@ function HomePage() {
           </div>
           <div className="hero-art">
             <div className="phone">
-              <img src="/ph_feed.png" alt="A MiniTV drama playing in the mobile app" />
+              <img src="/brand-icon.svg" alt="" aria-hidden="true" />
             </div>
             {rating && <div className="chip chip-top">★ {rating.value} rating</div>}
             {downloads && <div className="chip chip-bottom">{downloads.value} downloads</div>}
@@ -221,7 +222,7 @@ function HomePage() {
         <div className="shell">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Why MiniTV</span>
+              <span className="eyebrow">Why {brand.name}</span>
               <h2>Built for the way you watch</h2>
               <p className="section-sub">
                 Short, vertical, and always one swipe from the next episode.
@@ -290,7 +291,7 @@ function HomePage() {
                 <h2>Watch free episodes online</h2>
                 <p className="section-sub">
                   The first episodes of our shows stream free in your browser — no app
-                  needed. Paid episodes unlock in the MiniTV app.
+                  needed. Paid episodes unlock in the {brand.name} app.
                 </p>
               </div>
               <a className="text-link" href="#preview">
@@ -383,7 +384,7 @@ function HomePage() {
                           ? "btn btn-primary btn-block plan-cta"
                           : "btn btn-ghost btn-block plan-cta"
                       }
-                      href="https://h5.minitv.us"
+                      href={WEB_APP_URL}
                     >
                       Subscribe on the web
                     </a>
@@ -417,7 +418,7 @@ function HomePage() {
           <div className="download-card">
             <div className="download-copy">
               <span className="eyebrow">Download</span>
-              <h2>Get MiniTV on your phone</h2>
+              <h2>Get {brand.name} on your phone</h2>
               <p>
                 Install the app to unlock every episode, download shows, and manage your
                 subscription. The Android build is ready — install the APK below. iOS is
@@ -427,8 +428,9 @@ function HomePage() {
               <div className="store-buttons">
                 <a
                   className="store-btn store-btn-apk"
+                  hidden={!ANDROID_APK.url}
                   href={ANDROID_APK.url}
-                  download={`MiniTV-${ANDROID_APK.version}.apk`}
+                  download={`${brand.name}-${ANDROID_APK.version}.apk`}
                 >
                   <svg className="icon-stroke" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3.6v10.4" />
@@ -459,7 +461,7 @@ function HomePage() {
                   </span>
                 </a>
               </div>
-              <p className="apk-hint">
+              <p className="apk-hint" hidden={!ANDROID_APK.url}>
                 v{ANDROID_APK.version} · The first install asks you to allow installs from
                 this browser — tap Settings, allow, then Install.
               </p>
@@ -504,12 +506,6 @@ function HomePage() {
                   {storeNotice}
                 </p>
               )}
-            </div>
-            <div className="qr-block">
-              <div className="qr-tile">
-                <img src="/qr-web.png" alt="QR code to watch MiniTV in your browser" />
-              </div>
-              <p className="qr-caption">Scan to watch on the web</p>
             </div>
           </div>
         </div>

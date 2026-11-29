@@ -15,15 +15,16 @@ import 'comments.dart';
 import 'episode_player.dart';
 import 'premium.dart';
 import 'unlock.dart';
+import '../brand.g.dart';
 
-const _speedKey = 'minitv_app_speed';
-const _qualityKey = 'minitv_app_quality';
+const _speedKey = 'platform_app_speed';
+const _qualityKey = 'platform_app_quality';
 
 /// Debug only: force an initial rendition (`--dart-define=DEBUG_QUALITY=480P`).
 const _debugQuality = String.fromEnvironment('DEBUG_QUALITY', defaultValue: '');
 
 /// Where the share sheet points — the H5 viewer is the public watch page.
-const shareBaseUrl = 'https://h5.minitv.us';
+const shareBaseUrl = brandH5Url;
 
 /// The drama's play page (design draft P8 播放态 + P9 选集面板).
 ///
@@ -225,7 +226,7 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   void _share() {
-    final title = drama['title'] as String? ?? 'MiniTV';
+    final title = drama['title'] as String? ?? brandName;
     SharePlus.instance.share(ShareParams(text: '$title\n$shareBaseUrl', subject: title));
   }
 

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Alert, Button, Card, Form, Input, message } from "antd";
 import { api, setToken, takeLogoutReason } from "../api";
+import { brand } from "../brand";
 
 // 本地开发才预填默认账号，方便反复登录；生产构建里这个常量会被 Vite 直接裁掉，
 // 不会再随 JS 下发明文口令（旧版本把 admin/admin-1234 打进了线上包）。
@@ -73,7 +74,7 @@ export default function Login() {
         background: "#0C0A0B",
       }}
     >
-      <Card title="MiniTV 管理后台登录" style={{ width: "100%", maxWidth: 360 }}>
+      <Card title={`${brand.name} 管理后台登录`} style={{ width: "100%", maxWidth: 360 }}>
         {hint && (
           <Alert
             type={LOGOUT_REASON === "account_disabled" ? "error" : "warning"}

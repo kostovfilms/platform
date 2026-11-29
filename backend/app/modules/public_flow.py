@@ -6,11 +6,12 @@ import json
 import os
 from datetime import datetime, timedelta, timezone
 
-from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
+from app import brand
 from app.db import get_db
 from app.modules.account import service as accounts
 from app.modules.account import tasks as account_tasks
@@ -537,7 +538,7 @@ def _comment_user(user: User | None) -> dict:
         return {"public_id": "", "display_name": "Deleted user", "avatar_url": ""}
     return {
         "public_id": user.public_id or "",
-        "display_name": user.display_name or "MiniTV user",
+        "display_name": user.display_name or f"{brand.name()} user",
         "avatar_url": user.avatar_url or "",
     }
 

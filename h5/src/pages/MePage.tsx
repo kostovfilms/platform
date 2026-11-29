@@ -37,12 +37,13 @@ import { Sheet } from "../ui/Sheet";
 import { PremiumSheet } from "../ui/PremiumSheet";
 import { OrdersSheet } from "../ui/OrdersSheet";
 import { toast } from "../ui/toast";
+import { brand } from "../brand";
 
 type MeTab = "history" | "favorites" | "likes";
 type SheetId = "edit" | "ledger" | "messages" | "settings" | "premium" | "orders" | "signout";
 type LoadState = "idle" | "loading" | "ready" | "error";
 
-const CHECKIN_KEY = "minitv_h5_checkin";
+const CHECKIN_KEY = "platform_h5_checkin";
 
 function localDay(): string {
   const now = new Date();
@@ -986,7 +987,7 @@ function SettingsSheet({
         <div className="me-set-list">
           <div className="me-set-item">
             <span className="me-set-label">{t(locale, "me_set_version")}</span>
-            <span className="me-set-value">MiniTV · H5</span>
+            <span className="me-set-value">{brand.name} · H5</span>
           </div>
         </div>
       </section>

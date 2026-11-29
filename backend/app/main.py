@@ -1,4 +1,4 @@
-"""Local health app for the MiniTV test environment."""
+"""FastAPI application: health endpoint, CORS, routers and background jobs."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 ROOT = Path(__file__).resolve().parents[2]
-logger = logging.getLogger("minitv.api")
+logger = logging.getLogger("platform.api")
 
 
 def load_env() -> None:
@@ -29,23 +29,29 @@ def load_env() -> None:
 
 
 load_env()
-app = FastAPI(title="MiniTV Local", version="0.0.0")
 
-_DEFAULT_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "http://localhost:5174",
-    "http://127.0.0.1:5174",
-    "https://minitv.us",
-    "https://www.minitv.us",
-    "https://admin.minitv.us",
-    "https://h5.minitv.us",
-]
+from app import brand  # noqa: E402  (reads BRAND_* overrides, so after load_env)
+
+app = FastAPI(title=f"{brand.name()} API", version="0.0.0")
+
+def _default_origins() -> list[str]:
+    """Browser origins of our own clients, taken from the brand config.
+
+    A ``localhost`` origin also allows its ``127.0.0.1`` twin so both spellings
+    work in local development. Anything else goes in ``CORS_ORIGINS``.
+    """
+    origins: list[str] = []
+    for which in ("site", "h5", "admin"):
+        origin = brand.url(which)
+        for candidate in (origin, origin.replace("//localhost", "//127.0.0.1")):
+            if candidate and candidate not in origins:
+                origins.append(candidate)
+    return origins
 
 
 def _cors_origins() -> list[str]:
     extra = os.environ.get("CORS_ORIGINS", "")
-    origins = list(_DEFAULT_ORIGINS)
+    origins = _default_origins()
     for item in extra.split(","):
         item = item.strip().rstrip("/")
         if item and item not in origins:

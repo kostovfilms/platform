@@ -44,7 +44,7 @@ export function useCanWriteContent(): boolean {
 
 /**
  * 仅管理员可执行删除剧集、调账、套餐改价等高危操作
- * （角色矩阵见 docs/software-architecture.md：管理员 / 运营 / 财务）。
+ * （角色矩阵见 docs/upstream/software-architecture.md：管理员 / 运营 / 财务）。
  */
 export function useIsAdmin(): boolean {
   const me = useMe();

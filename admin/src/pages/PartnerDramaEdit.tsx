@@ -39,6 +39,7 @@ import {
   probeVideo,
 } from "./episodeUpload";
 import { partnerStage, partnerStageColor } from "./partnerStage";
+import { brand } from "../brand";
 
 type Episode = {
   id: number;
@@ -192,7 +193,7 @@ export default function PartnerDramaEdit() {
     }
     Modal.confirm({
       title: "提交审核",
-      content: "提交后不可修改，需等 MiniTV 运营审核。确认提交？",
+      content: `提交后不可修改，需等 ${brand.name} 运营审核。确认提交？`,
       okText: "提交",
       onOk: async () => {
         setSubmitting(true);

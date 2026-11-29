@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { fetchPreviewCatalog, PreviewCatalog, PreviewDrama } from "./api";
 import { PosterImage, formatPlays } from "./ui";
+import { brand } from "./brand";
 
 /**
  * Website trial surface: public data only - for every category the first few
@@ -69,7 +70,7 @@ export default function PreviewPage() {
           <h1>Watch free episodes online</h1>
           <p className="section-sub preview-lede">
             The first {data?.limit ?? 7} shows in every category stream free right here in your browser.
-            Paid episodes and the full library unlock in the MiniTV app.
+            Paid episodes and the full library unlock in the {brand.name} app.
           </p>
           <ul className="preview-notes">
             <li>
@@ -172,7 +173,7 @@ export default function PreviewPage() {
                 </p>
                 <div className="store-buttons">
                   <a className="btn btn-primary" href="#download">
-                    Get the MiniTV app
+                    Get the {brand.name} app
                   </a>
                   <a className="btn btn-ghost" href="#premium">
                     See plans

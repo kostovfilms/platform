@@ -1,6 +1,6 @@
 """Remove placeholder episodes that were registered but never uploaded.
 
-``app.seed_catalog_episodes`` and the admin "登记 N 集" action register every
+The admin "登记 N 集" action registers every
 episode of a drama as a ``not_uploaded`` row, including episodes we have no
 video for. Those rows can never play, and the admin console can now create
 episodes on demand while uploading the video ("上传新分集"), so the leftovers
