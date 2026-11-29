@@ -2,10 +2,6 @@
 .env
 .env.*
 !.env.example
-# public build targets for the static sites (no secrets inside)
-!h5/.env.production
-!web/.env.production
-!admin/.env.production
 
 # Agent session state / workspace memory.
 # These notes carry operational detail (server addresses, account ids, pricing,
@@ -18,16 +14,10 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# local data cache (derived, regenerable)
-data/.cache/
-# scraper run logs (operational noise, regenerable)
-data/import-logs/
-
 # local tool session logs
 .slidep/
 
 # generated image drafts (logo exploration, page snapshots)
-litetv-logo_assets/
 outputs/
 
 # frontend build artifacts
@@ -40,12 +30,6 @@ h5/dist/
 
 # mobile release artifacts (built locally, not committed)
 dist/
-
-# local media library (large, regenerable via scripts/)
-data/litetv-videos-local/
-data/litetv-videos-real/
-data/litetv-videos-synth/
-data/litetv-catalog-20261013/
 
 # macOS
 .DS_Store
